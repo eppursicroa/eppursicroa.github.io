@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eppur si croa: el juego de Física de la rana de Salamanca</title>
+<meta name="description" content="El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
+<meta name="version" content="f59e04452c34">
+<link rel="canonical" href="https://eppursicroa.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icono/48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icono/96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono/192.png">
+<link rel="apple-touch-icon" href="icono/180.png">
+<meta name="apple-mobile-web-app-title" content="Eppur si croa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eppur si croa">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://eppursicroa.github.io/">
+<meta property="og:title" content="Eppur si croa">
+<meta property="og:description" content="El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
+<meta property="og:image" content="https://eppursicroa.github.io/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una rana sobre una calavera, junto al Tormes, con la catedral de Salamanca al atardecer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1033">
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="libre/fuentes-mas.css">
+<link rel="stylesheet" href="libre/katex/katex.min.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="instala.css">
+</head>
+<body>
+<noscript><p class="sinjs">El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español. Para jugar hace falta tener activado JavaScript.</p></noscript>
+
+<main class="pag" id="portada" hidden>
+  <canvas id="cuadro" aria-hidden="true"></canvas>
+  <h1 class="solo">Eppur si croa</h1>
+  <a id="miSabio" href="#elenco"><span id="miNombre"></span></a>
+  <button type="button" id="gramola" data-son></button>
+  <nav id="letrero" aria-label="Modos de juego">
+    <a href="#baraja" data-p="cartel:der"><b>La baraja</b><span>288 cartas boca abajo</span></a>
+    <a href="#examen" data-p="cartel:der"><b>El examen</b><span>Tipo test, a tu medida</span></a>
+    <a href="#ruleta" data-p="cartel:der"><b>La ruleta</b><span>Con y contra amigos</span></a>
+    <a href="#salto" data-p="cartel:der"><b>El gran salto</b><span>El reto de cada día</span></a>
+  </nav>
+</main>
+
+<main class="pag" id="casa" hidden>
+  <header class="alto" data-p="noche"><a href="#" class="losa cuadra" data-p="losa:noche" aria-label="Volver a la portada"><span data-i="atras"></span></a><h1 tabindex="-1">La baraja</h1><a href="#elenco" class="yo"></a></header>
+  <canvas class="vista" id="vBaraja" aria-hidden="true"></canvas>
+  <div class="cuerpoPag">
+    <p class="entrada">Elige una baraja, señala una carta y di qué crees que significa. Luego vuelve a tocarla y verás si has acertado.</p>
+    <div id="mazos"></div>
+    <p class="nota" id="total"></p>
+  </div>
+</main>
+
+<main class="pag" id="seccion" hidden>
+  <header class="alto pegado" data-p="noche"><a href="#baraja" class="losa cuadra" data-p="losa:noche" aria-label="Todas las barajas"><span data-i="atras"></span></a><div class="saltos" id="saltos" role="group" aria-label="Ir a un nivel"></div><a href="#elenco" class="yo"></a></header>
+  <div id="tapete">
+    <header class="cabeza">
+      <div class="emblema" id="emblema"></div>
+      <div class="dice"><h1 id="titulo" tabindex="-1"></h1><p id="resumen"></p></div>
+      <div class="marcador"><p id="marca" aria-live="polite"></p><button type="button" class="losa" data-p="losa" id="azar"><span data-i="dado"></span>Carta al azar</button><button type="button" class="plano" id="limpia">Empezar de nuevo</button></div>
+    </header>
+    <div id="tablero"></div>
+    <nav class="otras" aria-label="Otras barajas"><h2>Otras barajas</h2><div id="otras"></div></nav>
+  </div>
+</main>
+
+<main class="pag" id="salto" hidden>
+  <canvas id="saCielo" aria-hidden="true"></canvas>
+  <div id="saRotulos" aria-hidden="true"></div>
+  <header class="alto pegado" data-p="noche"><button type="button" class="losa cuadra" data-p="losa:noche" id="saAtras" aria-label="Volver"><span data-i="atras"></span></button><h1 tabindex="-1" id="saTitulo">El gran salto</h1><p id="saLleva" hidden><b id="saNum"></b><span id="saAlt"></span></p><a href="#elenco" class="yo"></a></header>
+  <section id="saEntrada" class="saCol">
+    <div id="saPrimera"><div id="saPresenta" data-p="noche">
+      <p class="rot" id="saDia"></p>
+      <p class="entrada" id="saDice"></p>
+      <div class="saBotones"><button type="button" class="losa grandota" data-p="losa:elegida" id="saEmpieza">Saltar</button><button type="button" class="losa grandota" data-p="losa:noche" id="saLibre">Vuelo libre</button></div>
+      <a href="#elenco" class="conquien" data-q="s"></a>
+      <p class="nota" id="saRacha" role="status" hidden></p><p class="nota" id="saProximo" hidden>El próximo salto, en <b class="saFalta"></b>.</p>
+    </div></div>
+    <div id="saReglas" data-p="noche">
+      <h2>Cómo se puntúa</h2>
+      <ol id="saEscala"></ol>
+      <p>Tienes 25 segundos por pregunta. Escribe como te salga, que las faltas se corrigen solas. La rareza de cada respuesta está puesta a mano, así que se aceptan quejas.</p>
+      <button type="button" class="interruptor" role="switch" aria-checked="false" id="saReposo"><span><b>Vuelo libre sin reloj</b><small>Siete preguntas al azar, sin prisa y sin que cuenten para la racha.</small></span><i aria-hidden="true"></i></button>
+    </div>
+  </section>
+  <section id="saJuego" class="saCol" hidden><div id="saMarco">
+    <div id="saTarjeta" data-p="papel">
+      <h2 id="saPide"></h2><p id="saVale"></p>
+      <div id="saReloj" aria-hidden="true"></div>
+      <form id="saForma"><span class="campo" data-p="hueco"><input id="saTexto" type="text" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" maxlength="70" placeholder="Escribe tu respuesta" aria-labelledby="saPide" aria-describedby="saVale"></span><button class="losa cuadra" data-p="losa:elegida" aria-label="Saltar con esta respuesta"><span data-i="sigue"></span></button></form>
+      <div id="saDon" role="status" hidden></div>
+      <div id="saPista" role="status" hidden></div>
+      <div id="saFuerza"><button type="button" class="losa poder" id="saPoder"></button><button type="button" class="plano" id="saPaso">Paso</button></div>
+    </div>
+    <div id="saCartel" data-p="noche:viva" hidden><div class="d"></div></div>
+    <div id="saPie" class="pie" data-p="noche:viva" hidden><div class="d"></div></div>
+    <p id="saVoz" class="solo" role="status"></p>
+  </div></section>
+  <section id="saFin" class="saCol" hidden>
+    <div id="saHueco"></div>
+    <div id="saNota" data-p="noche">
+      <p class="rot" id="saPuntos"></p><h2 id="saDonde" tabindex="-1"></h2><p class="entrada" id="saFrase"></p><p id="saAlto"></p>
+      <div class="acciones"><button type="button" class="losa" data-p="losa:elegida" id="saComparte"><span class="tx">Copiar mi salto</span></button><button type="button" class="losa" data-p="losa:noche" id="saOtro">Vuelo libre</button></div><textarea id="saCopia" readonly hidden rows="4" aria-label="Texto de tu salto"></textarea>
+      <p class="nota" id="saSigue"></p>
+      <ol id="saLista"></ol>
+    </div>
+  </section>
+</main>
+<main class="pag" id="elenco" hidden>
+  <header class="alto pegado" data-p="noche"><a href="#" class="losa cuadra" data-p="losa:noche" id="eAtras" aria-label="Volver"><span data-i="atras"></span></a><h1 tabindex="-1">Elige personaje</h1></header>
+  <div class="estadio">
+    <p class="entrada">Cada personaje tiene un poder, y no hay dos iguales. Empiezas con él cargado, se gasta de una vez y se recarga acertando.</p>
+    <div class="gradas" id="gradas"></div>
+    <aside class="carnet" id="carnet" data-p="noche:viva" aria-label="Tu personaje"></aside>
+  </div>
+  <p class="creditos">La música está compuesta para el juego, salvo la melodía del examen, el <i lang="la">Gaudeamus igitur</i>, que es tradicional. El piano es el <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano</a>, de Alexander Holm, adaptado con licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
+</main>
+
+<main class="pag" id="examen" hidden>
+  <header class="alto pegado" data-p="noche"><button type="button" class="losa cuadra" data-p="losa:noche" id="exAtras" aria-label="Volver"><span data-i="atras"></span></button><h1 tabindex="-1" id="exTitulo">El examen</h1><p class="lleva" id="exLleva" hidden></p><a href="#elenco" class="yo"></a></header>
+  <section id="exAjustes">
+    <canvas class="vista" id="vExamen" aria-hidden="true"></canvas>
+    <div class="cuerpoPag">
+      <p class="entrada" id="exPista">En la fachada de la Universidad hay una rana escondida. Si la encuentras durante el examen y la tocas, te deja solo dos opciones.</p>
+      <button type="button" class="losa grandota" data-p="losa:elegida" id="exSigue" hidden></button>
+      <div class="ajustes">
+        <div><h2 id="hTema">¿De qué asignatura?</h2><div id="exTemas" role="group" aria-labelledby="hTema"></div></div>
+        <div class="resto">
+          <div class="fila"><h2><label for="exN">¿Cuántas preguntas?</label></h2><output id="exNum" for="exN"></output></div>
+          <div class="paso"><button type="button" class="losa cuadra" id="exMenos" aria-label="Una menos"><span data-i="menos"></span></button><input type="range" id="exN" min="5" max="40" step="1"><button type="button" class="losa cuadra" id="exMas" aria-label="Una más"><span data-i="mas"></span></button></div>
+          <p class="nota" id="exTope"></p>
+          <div class="fila"><h2 id="hOp">Opciones en cada una</h2><div id="exOp" role="group" aria-labelledby="hOp"></div></div>
+          <h2 id="hNiv">Dificultad</h2><div id="exNiv" role="group" aria-labelledby="hNiv"></div>
+          <button type="button" class="interruptor" role="switch" aria-checked="false" id="exResta" aria-describedby="exRestaDice"><span><b>Los fallos restan</b><small id="exRestaDice"></small></span><i aria-hidden="true"></i></button>
+          <a href="#elenco" class="conquien" data-p="noche" data-q="p"></a>
+          <button type="button" class="losa grandota" data-p="losa:elegida" id="exEmpieza">Empezar el examen</button>
+        </div>
+      </div>
+      <form id="exCodigo" class="codigo"><h2><label for="exClave">¿Te ha retado alguien?</label></h2><p>Escribe su código y harás exactamente el mismo examen.</p><div><span class="campo" data-p="hueco"><input id="exClave" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="exFallo"></span><button class="losa" data-p="losa">Entrar</button></div><p class="fallo" id="exFallo" role="alert"></p></form>
+    </div>
+  </section>
+  <section id="exCurso" hidden>
+    <div class="marco"><canvas class="vista baja" id="vFriso" aria-hidden="true"></canvas><button type="button" class="losa alfoco" data-p="losa" id="exRana">Pedir ayuda a la rana</button><p id="exAviso" role="status"></p></div>
+    <div class="cuerpoPag prueba"><div id="exPregunta"></div><button type="button" class="plano" id="exPasar">Pasar esta</button></div>
+    <div class="pie" id="exPie" hidden></div>
+  </section>
+  <section id="exNota" hidden>
+    <div class="marco"><canvas class="vista alta" id="vNota" aria-hidden="true"></canvas><p id="exCifra" aria-hidden="true"></p></div>
+    <div class="cuerpoPag">
+      <div class="veredicto"><h2 id="exLetra"></h2><p class="entrada" id="exDice"></p><p id="exCuenta"></p></div>
+      <div class="acciones"><button type="button" class="losa" data-p="losa:elegida" id="exOtra">Otro igual, con otras preguntas</button><button type="button" class="losa" data-p="losa:noche" id="exCambia">Cambiar los ajustes</button></div>
+      <div class="reta"><p>Para que un amigo haga este mismo examen: <b id="exCod"></b></p><button type="button" class="losa" data-p="losa" id="exReta"><span class="tx">Copiar el reto</span></button><textarea id="exTexto" readonly hidden rows="4" aria-label="Texto del reto"></textarea></div>
+      <div id="exRepaso"></div>
+    </div>
+  </section>
+</main>
+
+<main class="pag" id="ruleta" hidden>
+  <header class="alto pegado" data-p="noche"><button type="button" class="losa cuadra" data-p="losa:noche" id="ruAtras" aria-label="Volver"><span data-i="atras"></span></button><h1 tabindex="-1" id="ruTitulo">La ruleta</h1><p id="ruVidas" role="img" hidden></p></header>
+  <section id="ruAjustes">
+    <canvas class="vista" id="vRuleta" aria-hidden="true"></canvas>
+    <div class="cuerpoPag">
+      <button type="button" class="losa grandota" data-p="losa:elegida" id="ruSigue">Seguir la partida que dejasteis</button>
+      <div class="ajustes">
+        <div class="resto"><h2 id="hModo">¿Cómo jugáis?</h2><div id="ruModo" role="group" aria-labelledby="hModo"></div><p id="ruRegla"></p><h2 id="hMeta">Medallones para ganar</h2><div id="ruMeta" role="group" aria-labelledby="hMeta"></div><h2 id="hRuNiv">Dificultad</h2><div id="ruNiv" role="group" aria-labelledby="hRuNiv"></div></div>
+        <div class="resto"><h2>¿Quién juega?</h2><p class="nota" id="ruAyuda">Toca un personaje para cambiarlo y pon el nombre si quieres. Os vais pasando el móvil.</p><div id="ruJugadores"></div><button type="button" class="plano" id="ruMas">Añadir a alguien</button><button type="button" class="losa grandota" data-p="losa:elegida" id="ruEmpieza">A la plaza</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="ruMesa" hidden><canvas id="plaza" aria-hidden="true"></canvas><div id="ruNombres" aria-hidden="true"></div>
+    <div id="ruMando"><p id="ruDice" aria-live="polite"></p><div id="ruFila"><button type="button" class="losa" data-p="losa:elegida" id="ruGira">Girar</button><button type="button" class="losa poder" id="ruFuerza" hidden></button></div><div id="ruOtra" hidden><button type="button" class="losa" data-p="losa:elegida" id="ruRevancha">Revancha</button><button type="button" class="losa" data-p="losa:noche" id="ruCambia">Cambiar jugadores</button></div></div>
+  </section>
+</main>
+
+<dialog id="ruPanel" aria-label="Pregunta de la ruleta"><div class="hoja" id="ruFondo"><div id="ruDentro"></div><div class="pie dentro" id="ruPie" hidden></div></div></dialog>
+<dialog id="ruEscoge" aria-labelledby="ruPara"><div class="hoja" id="ruSala" data-p="noche"><header class="quienes"><h2 id="ruPara" tabindex="-1" autofocus></h2><button type="button" class="losa cuadra" data-p="losa:noche" id="ruCierra" aria-label="Cerrar"><span data-i="no"></span></button></header><div class="estadio"><div class="gradas" id="ruElenco"></div><div class="carnet" id="ruCarnet" data-p="noche:viva"></div></div></div></dialog>
+
+<dialog id="carta" aria-labelledby="termino">
+  <div class="escena" id="escena">
+    <button type="button" class="grande" id="grande">
+      <span class="gira" id="gira">
+        <span class="cara dorso"></span>
+        <span class="cara frente" id="frente"><span class="rango" id="rango"></span><span class="palabra" id="palabra"></span><span class="pregunta" id="pregunta"></span><span class="sello" id="sello" aria-hidden="true"></span></span>
+      </span>
+    </button>
+    <button type="button" class="losa" data-p="losa:noche" id="deja">Dejarla en la mesa</button>
+  </div>
+  <article class="panel" id="panel" hidden>
+    <div class="modelo">
+      <div class="lienzo"><canvas id="lienzo"></canvas></div>
+      <p class="pista" id="pista"></p>
+      <div class="mandos" id="mandos"></div>
+    </div>
+    <div class="texto">
+      <div class="tope"><p class="nivel" id="nivel"></p><button type="button" class="losa cuadra" data-p="losa:noche" id="cierra" aria-label="Cerrar la carta"><span data-i="no"></span></button></div>
+      <h2 id="termino"></h2>
+      <div class="simbolo" id="simbolo" hidden></div>
+      <div class="modo" role="group" aria-label="Tipo de explicación"><button type="button" class="losa" id="mDiv" aria-pressed="true">Para todos</button><button type="button" class="losa" id="mEsp" aria-pressed="false">Para especialistas</button></div>
+      <div class="cuerpo" id="cuerpo"></div>
+      <div class="formula" id="formula" role="group" aria-label="Fórmula"></div>
+      <div class="juicio"><p id="jLabel"></p><div><button type="button" data-r="2" class="losa">Acertada</button><button type="button" data-r="1" class="losa">A medias</button><button type="button" data-r="0" class="losa">No la sabía</button></div></div>
+    </div>
+  </article>
+</dialog>
+<dialog id="ensayo" aria-labelledby="enNombre"><div class="hoja" id="enFondo" data-p="noche">
+  <header class="quienes"><canvas class="sab" id="enCara" width="41" height="32" data-sab="einstein" data-modo="numero" aria-hidden="true"></canvas><div><b id="enNombre" tabindex="-1" autofocus></b><span id="enDe"></span></div><button type="button" class="losa cuadra" data-p="losa:noche" id="enCierra" aria-label="Cerrar"><span data-i="no"></span></button></header>
+  <div id="enPreg"></div>
+  <div id="enCuenta"></div>
+  <div class="pie dentro" id="enPie" hidden></div>
+</div></dialog>
+
+<script src="libre/katex/katex.min.js"></script>
+<script src="sims/base.js"></script>
+<script src="sims/mec.js"></script>
+<script src="sims/mec2.js"></script>
+<script src="sims/edo.js"></script>
+<script src="sims/edo2.js"></script>
+<script src="sims/em.js"></script>
+<script src="sims/em2.js"></script>
+<script src="sims/lab.js"></script>
+<script src="sims/termo.js"></script>
+<script src="sims/termo2.js"></script>
+<script src="sims/elec.js"></script>
+<script src="sims/elec2.js"></script>
+<script src="sims/ecu.js"></script>
+<script src="cartas/mec.js"></script>
+<script src="cartas/edo.js"></script>
+<script src="cartas/em.js"></script>
+<script src="cartas/lab.js"></script>
+<script src="cartas/termo.js"></script>
+<script src="cartas/elec.js"></script>
+<script src="cartas/ecu.js"></script>
+<script src="datos/preguntas.js"></script>
+<script src="arte.js"></script>
+<script src="nucleo.js"></script>
+<script src="poderes.js"></script>
+<script src="sonido.js"></script>
+<script src="portada.js"></script>
+<script src="vistas.js"></script>
+<script src="baraja.js"></script>
+<script src="elenco.js"></script>
+<script src="efecto.js"></script>
+<script src="efectos-mec.js"></script>
+<script src="efectos-cal.js"></script>
+<script src="efectos-cua.js"></script>
+<script src="pregunta.js"></script>
+<script src="poderes-pregunta.js"></script>
+<script src="ensayo.js"></script>
+<script src="examen.js"></script>
+<script src="ruleta.js"></script>
+<script src="busca.js"></script>
+<script src="poderes-salto.js"></script>
+<script src="subida.js"></script>
+<script src="ascenso.js"></script>
+<script src="instala.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
