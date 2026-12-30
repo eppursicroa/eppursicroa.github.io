@@ -1,7 +1,7 @@
 {
  "name": "Eppur si croa",
  "short_name": "Eppur si croa",
- "description": "El juego de Física de la rana de Salamanca: 526 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 64 personajes, cada uno con su poder. Gratis y en español.",
+ "description": "El juego de Física de la rana de Salamanca: 526 cartas, un examen, una ruleta para jugar con amigos, un salto al día y duelos por enlace. Con 64 personajes, cada uno con su poder. Gratis y en español.",
  "lang": "es",
  "dir": "ltr",
  "start_url": "./",
@@ -116,6 +116,13 @@
    "label": "Cada carta lleva su modelo"
   },
   {
+   "src": "capturas/duelo.png",
+   "sizes": "720x1440",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "El duelo, en el Puente Romano"
+  },
+  {
    "src": "capturas/elenco.png",
    "sizes": "720x1440",
    "type": "image/png",
@@ -142,6 +149,13 @@
    "type": "image/png",
    "form_factor": "wide",
    "label": "Cada carta lleva su modelo"
+  },
+  {
+   "src": "capturas/duelo-ancha.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "El duelo, en el Puente Romano"
   }
  ]
 }
