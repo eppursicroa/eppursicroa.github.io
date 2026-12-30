@@ -31,7 +31,7 @@ const Examen = (() => {
     L.sort((a, b) => a.p.n - b.p.n); const sab = m?.sab || G.sab; X = { k, s, L: m?.L ? m.L.map(([id, i, e]) => ({ id, i, p: PREGUNTAS[id][i], ...e })) : L, i: m ? m.R.length : 0, R: m ? [...m.R] : [], comodin: !!m?.com, sab, pod: m?.pod || Poder.nuevo(sab, 'examen') }; juega(sab); if (X.i >= X.L.length) return nota(); pasa('curso'); Vistas.pon($('vFriso'), 'friso', { sem: s % 997 + 1, rana: 4 + floor(r() * (k.n + 1)), paso: X.i }); pregunta();
   }
   // un examen a medias se guarda en cada respuesta: su código, lo contestado, si la rana ya ha ayudado, el personaje con su energía y las preguntas, que un poder puede haber cambiado
-  const total_ = k => banco(k.tema, k.niv).flat().length, extra = ({ v, quita, regalo }) => v === undefined && !quita && !regalo ? 0 : { v, quita, regalo };
+  const total_ = k => banco(k.tema, k.niv).flat().length, extra = ({ v, quita, regalo, mitad }) => v === undefined && !quita && !regalo ? 0 : { v, quita, regalo, mitad };
   const aparta = () => { G.medio = { cod: cifra(X.k, X.s), R: X.R, com: X.comodin, b: total_(X.k), sab: X.sab, pod: X.pod, L: X.L.map(q => [q.id, q.i, extra(q)]) }; graba(); };
   const medio = () => { const m = G.medio, d = m && Array.isArray(m.R) && m.R.length ? descifra(String(m.cod)) : null; return d && m.R.every(Boolean) && (m.sab ? SABIOS[m.sab] && m.pod && Array.isArray(m.L) && m.L.every(q => PREGUNTAS[q[0]]?.[q[1]]) : total_(d.k) === m.b) ? { ...d, m } : null; };
   // lo que un poder puede hacerle al examen
@@ -45,13 +45,14 @@ const Examen = (() => {
     viento() { const [x] = X.L.splice(X.i, 1); X.L.push({ ...x, quita: (x.quita || 0) + 1 }); pregunta(); },
     traga() { X.R[X.i] = { bien: false, e: null, v: null, nada: true }; aparta(); avanza(); },
     mas() { X.L.splice(X.i + 1, 0, { ...otra({ id: q.id, n: q.p.n }), regalo: true }); lleva(); },
+    parte() { const x = { ...otra({ id: q.id, n: 1 }), v: .5, regalo: q.regalo, mitad: 1 }; X.L[X.i] = x; X.L.splice(X.i + 1, 0, { ...otra({ id: q.id, n: 1 }), v: .5, regalo: true, mitad: 2 }); pregunta(); },
     frio: () => fallo() ? '' : 'Todavía no has fallado ninguna. Guárdalo.', calienta() { const x = fallo(); if (!x) return ''; x.v = .5; return 'Y tu último fallo cuenta ya medio acierto.'; },
     puesta: () => floor(X.R.reduce((a, x) => a + (vale(x) || 0), 0)),
   });
   const avanza = () => { if (++X.i < X.L.length) pregunta(); else nota(); };
   function pregunta() {
     const { k, L, i, s } = X, q = L[i]; Vistas.E.modo = ''; Vistas.E.paso = i; lleva(); $('exPasar').hidden = !k.resta; scrollTo({ top: 0, behavior: 'auto' });
-    if (q.regalo) aviso('Esta es de regalo: solo cuenta si la aciertas.');
+    if (q.mitad) aviso(q.mitad === 1 ? 'La primera mitad. Cuenta medio acierto.' : 'Y la otra mitad. Cuenta medio acierto.'); else if (q.regalo) aviso('Esta es de regalo: solo cuenta si la aciertas.');
     Pregunta.pon($('exPregunta'), { id: q.id, p: q.p, n: k.op, r: dado(s * 101 + i * 13 + 5), v: q.v, quita: q.quita, H: mesa(q), pie: $('exPie'), get sigue() { return X.i + 1 < X.L.length ? 'Siguiente' : 'Ver la nota'; }, avanza, fin(bien, e, v) { X.R[i] = { bien, e, v: q.regalo && !bien ? null : v, ...(q.regalo ? { g: 1 } : {}) }; aparta(); Vistas.E.modo = bien ? 'celebra' : 'chasco'; $('exPasar').hidden = true; lleva(); } });
   }
   function lleva() { const { L, i, R } = X; $('exLleva').innerHTML = `<b>${i + 1}</b> de ${L.length}<span class="solo">, ${num_(R.filter(x => x && x.bien).length, 'acierto', 'aciertos')}</span><i style="--v:${R.filter(Boolean).length / L.length}"></i>`; }
@@ -62,6 +63,7 @@ const Examen = (() => {
   const DICHO = [[10, 'Matrícula de honor', 'Ni un fallo. A los doctores de Salamanca les pintaban un vítor en la pared, y este es el tuyo.'], [9, 'Sobresaliente', 'Con notas así, en Salamanca te pintaban el nombre en la pared.'], [7, 'Notable', 'Esta se cuenta en casa sin que pregunten.'], [5, 'Aprobado', 'Aprobado es aprobado.'], [0, 'Suspenso', 'Dice la leyenda que quien encuentra la rana aprueba. Habrá que volver a mirar la fachada.']];
   function nota() {
     const { k, L, R, s, sab, pod } = X, a = R.filter(x => x.bien).length, p = R.filter(x => x.e === null && !x.nada && vale(x) !== null).length, z = R.filter(x => !x.bien && !x.nada && !x.g && vale(x) === null).length, T = R.filter(x => !x.nada).length, f = T - a - p - z - R.filter(x => x.g && !x.bien).length, N = max(1, R.filter(x => !x.g && vale(x) !== null).length), suma = R.reduce((q, x) => q + (vale(x) || 0), 0), quita = k.resta ? R.filter(x => !x.bien && x.e !== null && vale(x) === 0).length / (k.op - 1) : 0, n = lim((suma - quita) / N * 10, 0, 10), red = round(n * 10) / 10, d = DICHO.find(x => red >= x[0]); G.notas ??= {}; G.notas[k.tema] = max(G.notas[k.tema] ?? 0, red); G.medio = null; graba(); pasa('nota'); Sonido.toca(red >= 9 ? 'vitor' : red >= 5 ? 'aprueba' : 'suspende');
+    Cielo.gana.examen({ a, red, T, k, sab, pod, comodin: X.comodin });
     $('exCifra').textContent = coma(red); $('exCifra').hidden = red >= 9; $('exLetra').textContent = red >= 9 ? `${d[1]}: ${coma(red)}` : d[1]; $('exDice').textContent = d[2]; { const C = [num_(a, 'acierto', 'aciertos'), num_(f, 'fallo', 'fallos'), p && num_(p, 'pasada', 'pasadas'), z && `${z} sin contar`].filter(Boolean), q = SABIOS[sab].corto; $('exCuenta').textContent = `${C.slice(0, -1).join(', ')} y ${C[C.length - 1]} en ${num_(T, 'pregunta', 'preguntas')} de ${k.tema === 'azar' ? 'todas las asignaturas' : CURSOS[k.tema] ? nombre(k.tema).toLowerCase() : nombre(k.tema)}.${quita ? ` Los fallos han restado ${coma(quita, 2)}.` : ''}${pod.usos ? abs(suma - a) > .01 ? ` Con el poder de ${q}, tus aciertos cuentan como ${coma(suma, 2)}.` : ` Has usado ${pod.usos === 1 ? 'una vez' : `${pod.usos} veces`} el poder de ${q}.` : ''}`; }
     const cod = cifra(k, s); $('exCod').textContent = cod; $('exReta').onclick = () => copia(`He sacado un ${coma(red)} en El examen de «Eppur si croa» (${nombre(k.tema)}, ${k.n} preguntas) con ${SABIOS[sab].corto}. ¿Me ganas? Entra, elige El examen y escribe este código: ${cod}\n${ENLACE}`, $('exReta'), $('exTexto')); $('exTexto').hidden = true;
     $('exOtra').onclick = () => empieza(k, floor(Math.random() * 131072)); $('exCambia').onclick = () => entraAjustes();

@@ -1,4 +1,4 @@
-// El elenco: los cuarenta y ocho posan en las gradas, por gremios, y el que se toca pasa al carnet.
+// El elenco: los sesenta y cuatro posan en las gradas, por gremios, y el que se toca pasa al carnet.
 const DICEN = {
   einstein: 'Se preguntó qué vería si persiguiera un rayo de luz, y el tiempo dejó de ser igual para todos.',
   newton: 'La historia de la manzana la contó él mismo. Que le diera en la cabeza ya es cosa nuestra.',
@@ -48,13 +48,49 @@ const DICEN = {
   poincare: 'Ganó un premio con un trabajo que tenía un error. Al arreglarlo encontró el caos, y reimprimirlo le costó más que el premio.',
   wu: 'Demostró que la naturaleza distingue la izquierda de la derecha. El Nobel fue para los dos que lo habían propuesto.',
   payne: 'Descubrió de qué están hechas las estrellas: de hidrógeno, casi todo. Le hicieron escribir que seguramente no era verdad.',
+  leibniz: 'Newton lo acusó de copiarle el cálculo. La ∫ que escribes tú es la suya: una S de «suma», estirada.',
+  cauchy: 'Quiso que en matemáticas todo se demostrara, y lo hizo. Escribía tanto que la Academia de París acabó limitando las páginas.',
+  riemann: 'De números primos publicó un solo artículo, de ocho páginas. Llevamos más de siglo y medio atascados en una frase.',
+  cantor: 'Descubrió que en un segmento hay tantos puntos como en un cuadrado. Se lo escribió a un amigo: «Lo veo, pero no lo creo».',
+  fourier: 'Volvió de Egipto convencido de que el calor curaba. Vivía abrigado hasta las cejas y con la casa como un horno.',
+  taylor: 'Publicó su serie en 1715 y casi nadie se enteró. Medio siglo después, Lagrange explicó a los demás lo que tenían delante.',
+  agnesi: 'A su curva la llaman «la bruja» por una mala traducción del italiano. Dejó las matemáticas para cuidar a los pobres de Milán.',
+  green: 'Era molinero y solo fue a la escuela poco más de un año. Su gran trabajo lo compraron cincuenta y una personas.',
+  stokes: 'El teorema que lleva su nombre se lo contó Kelvin en una carta. Él lo puso de pregunta en un examen.',
+  euclides: 'Cuentan que un rey le pidió un atajo para aprender geometría. Le contestó que no había camino real.',
+  hipatia: 'Enseñó matemáticas y astronomía en Alejandría y comentó las cónicas de Apolonio. Venían de lejos a escucharla.',
+  grassmann: 'Profesor de instituto. Casi nadie leyó su libro de álgebra lineal, así que se pasó al sánscrito, y ahí sí triunfó.',
+  galois: 'Suspendió dos veces el examen de ingreso a la Politécnica. A los veinte años dejó sus ideas en una carta y se fue a un duelo.',
+  hooke: 'Publicó la ley del muelle en un anagrama, «ceiiinosssttuv», para que nadie se la pisara. De él no queda ni un retrato.',
+  germain: 'Firmaba sus cartas como «señor Le Blanc» para que la tomaran en serio. Gauss tardó años en enterarse.',
+  avogadro: 'Dijo que volúmenes iguales de gas tienen las mismas moléculas. Cuántas son no lo supo nunca, y el número lleva su nombre.',
+};
+// Los que hay que sacar de «El cielo de Salamanca» (cielo.js), con la pista que se enseña mientras tanto. Los demás se tienen desde el principio
+const PISTAS = {
+  leibniz: 'Estiró una S y ya nadie ha vuelto a escribirla corta.',
+  cauchy: 'Nunca te cree a la primera.',
+  riemann: 'Todo lo corta en tiras. Y luego, en más tiras.',
+  cantor: 'Cuenta infinitos, y no le salen todos iguales.',
+  fourier: 'Siempre tiene frío y siempre hace ondas.',
+  taylor: 'Se acerca. Luego se acerca un poco más. Y otro poco.',
+  agnesi: 'La llaman bruja por culpa de un traductor.',
+  green: 'Huele a harina recién molida.',
+  stokes: 'Tira bolitas en glicerina y saca el cronómetro.',
+  euclides: 'Regla, compás y cinco postulados. No necesita más.',
+  hipatia: 'Corta conos en Alejandría.',
+  grassmann: 'Cambió los vectores por el sánscrito.',
+  galois: 'Veinte años, una carta y un duelo.',
+  hooke: 'Estira muelles y se lleva mal con Newton.',
+  germain: 'Firmaba las cartas con nombre de señor.',
+  avogadro: 'Compra los huevos por moles.',
 };
 const GREMIOS = [
-  ['Mecánica', 'arquimedes galileo newton chatelet bernoulli lagrange hamilton kovalevskaya'],
+  ['Mecánica', 'arquimedes galileo hooke newton chatelet bernoulli lagrange hamilton kovalevskaya'],
   ['Cielo y relatividad', 'copernico kepler poincare lorentz einstein payne rubin hawking'],
-  ['Calor y energía', 'pascal carnot joule clausius kelvin boltzmann gibbs planck'],
+  ['Calor, gases y líquidos', 'pascal avogadro carnot joule stokes clausius kelvin boltzmann gibbs planck'],
   ['Electricidad y magnetismo', 'coulomb faraday maxwell tesla'],
-  ['Matemáticas', 'euler clairaut gauss laplace hilbert noether'],
+  ['Análisis', 'leibniz taylor clairaut agnesi euler laplace fourier cauchy green riemann'],
+  ['Números, álgebra y geometría', 'euclides hipatia gauss germain galois grassmann cantor hilbert noether'],
   ['Cuántica', 'bohr born schrodinger heisenberg dirac pauli feynman higgs'],
   ['Núcleo y partículas', 'curie rutherford meitner fermi oppenheimer wu'],
 ].map(([n, l]) => [n, l.split(' ')]);
@@ -78,27 +114,27 @@ const Elenco = (() => {
     Pincel.canto(g, r, 0, y + 1, w, false, '#ffd9a0', .95, 16); Pincel.canto(g, r, 0, y + 2, w, false, '#f0b070', .8, 12); g.fillStyle = '#5b2f40'; g.fillRect(0, y + 3, w, h - y - 3); Pincel.vetas(g, r, 0, y + 3, w, h - y - 3, ['#653547', '#53293c', '#6e3b4a', '#4d2539'], w * (h - y) / 16, 5, 26); for (let x = floor(r() * 30); x < w; x += 26 + floor(r() * 30)) { g.fillStyle = '#3f1e34'; g.fillRect(x, y + 3, 1, h - y - 4); } g.fillStyle = '#2a1230'; g.fillRect(0, h - 1, w, 1);
   }
   // las gradas: cada gremio en su tramo, con las filas repartidas por igual. Se vuelven a montar si cambia lo que cabe en una
-  function gradas(C, toca) {
+  function gradas(C, toca, R = GREMIOS) {
     const q = crea('i', 'sonda'); C.append(q); const n = lim(floor(q.offsetWidth / (paso() === 2 ? 80 : 104)), 4, 8); q.remove();
     if (C._n !== n) {
-      C._n = n; C.textContent = ''; let k = 0; for (const [t, L] of GREMIOS) {
+      C._n = n; C.textContent = ''; let k = 0; for (const [t, L] of R) {
         const z = crea('section', 'gremio', `<h2>${t}</h2>`), m = ceil(L.length / ceil(L.length / n)); z.style.setProperty('--n', min(n, max(m, 4)));
-        for (let i = 0; i < L.length; i += m) { const f = crea('div', 'grada', '<canvas class="fondo" aria-hidden="true"></canvas>'); f.dataset.n = ++k; for (const id of L.slice(i, i + m)) { const b = crea('button', 'pose', `${Arte.ficha(id)}<span>${SABIOS[id].corto}</span>`); b.dataset.id = id; b.setAttribute('aria-label', `${SABIOS[id].n}. ${PODERES[id].n}`); b.onclick = () => toca(id); f.append(b); } z.append(f); } C.append(z);
+        for (let i = 0; i < L.length; i += m) { const f = crea('div', 'grada', '<canvas class="fondo" aria-hidden="true"></canvas>'); f.dataset.n = ++k; for (const id of L.slice(i, i + m)) { const b = crea('button', 'pose', `${Arte.ficha(id)}<span>${SABIOS[id].corto}</span>`); b.dataset.id = id; b.onclick = () => toca(id); f.append(b); } z.append(f); } C.append(z);
       }
     }
-    C.querySelectorAll('.grada').forEach(grada);
+    C.querySelectorAll('.grada').forEach(grada); C.querySelectorAll('.pose').forEach(b => { const id = b.dataset.id, no = !Cielo.tiene(id); b.firstElementChild.toggleAttribute('data-oculto', no); b.lastElementChild.textContent = no ? '¿?' : SABIOS[id].corto; b.setAttribute('aria-label', no ? `Personaje por descubrir. ${Cielo.pista(id)}` : `${SABIOS[id].n}. ${PODERES[id].n}`); });      // los que aún no han salido de la máquina, en sombra
   }
   // el carnet: quién es, cómo se llama su poder y qué hace. pie: los botones que lleva debajo
   function carnet(F, id, { anima, botones = [] } = {}) {
-    const s = SABIOS[id], q = PODERES[id]; if (!F.firstElementChild?.nextElementSibling) { F.insertAdjacentHTML('beforeend', '<div class="retrato"><canvas class="med" aria-hidden="true"></canvas><canvas class="sab" width="41" height="32" data-modo="numero" aria-hidden="true"></canvas></div><div class="quienEs" aria-live="polite"><h2></h2><p class="fechas"></p><p class="don"></p></div><p class="frase"></p><div class="formu" aria-hidden="true"></div><p class="hace"></p><p class="hace salto"></p><div class="botones"></div>'); medallon(F.querySelector('.med')); const B = F.querySelector('.botones'); botones.forEach(([t, k, f]) => { const b = crea('button', 'losa', t); b.dataset.p = k; b.onclick = f; B.append(b); }); }
-    const e = c => F.querySelector(c); e('.retrato .sab').dataset.sab = id; F.style.setProperty('--c', claro(q.c)); e('h2').textContent = s.n.replace('-', '-\u2060'); e('.fechas').textContent = s.f; e('.don').textContent = q.n; e('.frase').textContent = DICEN[id]; e('.formu').innerHTML = tex(q.f, true); e('.hace').textContent = q.p; e('.salto').innerHTML = `<b>En El gran salto</b> ${esc(q.s)}`; Pincel.todo(F); Pincel.pinta(F); cabe(e('.formu'));
+    const s = SABIOS[id], q = PODERES[id]; if (!F.firstElementChild?.nextElementSibling) { F.insertAdjacentHTML('beforeend', '<div class="retrato"><canvas class="med" aria-hidden="true"></canvas><canvas class="sab" width="41" height="32" data-modo="numero" aria-hidden="true"></canvas></div><div class="quienEs" aria-live="polite"><h2></h2><p class="fechas"></p><p class="don"></p></div><p class="frase"></p><div class="formu" aria-hidden="true"></div><p class="hace"></p><p class="hace salto"></p><div class="botones"></div>'); medallon(F.querySelector('.med')); const B = F.querySelector('.botones'); botones.forEach(([t, k, f]) => { const b = crea('button', 'losa', t); b.dataset.p = k; b.onclick = f; B.append(b); }); B.append(crea('a', 'losa', 'Ir a la máquina')); B.lastElementChild.href = '#cielo'; B.lastElementChild.dataset.p = 'losa:elegida'; }
+    const e = c => F.querySelector(c), no = !Cielo.tiene(id), R = e('.retrato .sab'); R.dataset.sab = id; R.toggleAttribute('data-oculto', no); F.classList.toggle('velado', no); F.style.setProperty('--c', claro(q.c)); e('h2').textContent = s.n.replace('-', '-\u2060'); e('.fechas').textContent = s.f; e('.don').textContent = q.n; e('.frase').textContent = DICEN[id]; e('.formu').innerHTML = tex(q.f, true); e('.hace').textContent = q.p; e('.salto').innerHTML = `<b>En El gran salto</b> ${esc(q.s)}`; if (no) { e('h2').textContent = '¿?'; e('.don').textContent = 'Aún está en el cielo'; e('.frase').textContent = ''; e('.formu').textContent = ''; e('.hace').textContent = `«${PISTAS[id].slice(0, -1)}». Para que salga, pide un deseo en El cielo de Salamanca.`; } Pincel.todo(F); Pincel.pinta(F); cabe(e('.formu'));
     if (anima && !calma.matches) for (const x of F.children) if (!x.matches('.fp, .retrato, .botones')) x.animate([{ opacity: 0, transform: 'translateX(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
   }
   const cabe = e => { e.style.fontSize = ''; if (!e.offsetWidth) return; let k = parseFloat(getComputedStyle(e).fontSize); while (k > 11 && e.scrollWidth > e.clientWidth + 1) e.style.fontSize = --k + 'px'; };
   const marca = (C, id) => C.querySelectorAll('.pose').forEach(b => { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); b.firstElementChild.dataset.modo = on ? 'celebra' : ''; });
   // ---- la página
   const pinta = anima => { marca($('gradas'), G.sab); carnet($('carnet'), G.sab, { anima, botones: [['Ver su poder', 'losa:elegida', () => Ensayo.abre(G.sab)]] }); };
-  const elige = id => { Sonido.toca(id, { espera: 900 }); if (id === G.sab) return; G.sab = id; graba(); miSabio(); pinta(true); };
+  const elige = id => { if (!Cielo.tiene(id)) { Sonido.toca('madera', { vol: .6 }); marca($('gradas'), id); return carnet($('carnet'), id, { anima: true }); } Sonido.toca(id, { espera: 900 }); if (id === G.sab) return pinta(); G.sab = id; graba(); miSabio(); pinta(true); };
   addEventListener('resize', () => { if (!$('elenco').hidden) { gradas($('gradas'), elige); pinta(); } });
   return { entra() { gradas($('gradas'), elige); pinta(); }, sale() { Ensayo.cierra(); }, medallon, gradas, carnet, marca, claro, cabe };
 })();
