@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Eppur si croa: el juego de Física de la rana de Salamanca</title>
-<meta name="description" content="El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
-<meta name="version" content="da6195242424">
+<meta name="description" content="El juego de Física de la rana de Salamanca: 526 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
+<meta name="version" content="49c6e39e997e">
 <link rel="canonical" href="https://eppursicroa.github.io/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icono/48.png">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://eppursicroa.github.io/">
 <meta property="og:title" content="Eppur si croa">
-<meta property="og:description" content="El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
+<meta property="og:description" content="El juego de Física de la rana de Salamanca: 526 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español.">
 <meta property="og:image" content="https://eppursicroa.github.io/tarjeta.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="instala.css">
 </head>
 <body>
-<noscript><p class="sinjs">El juego de Física de la rana de Salamanca: 288 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español. Para jugar hace falta tener activado JavaScript.</p></noscript>
+<noscript><p class="sinjs">El juego de Física de la rana de Salamanca: 526 cartas, un examen, una ruleta para jugar con amigos y un salto al día. Con 48 personajes, cada uno con su poder. Gratis y en español. Para jugar hace falta tener activado JavaScript.</p></noscript>
 
 <main class="pag" id="portada" hidden>
   <canvas id="cuadro" aria-hidden="true"></canvas>
@@ -40,7 +40,7 @@
   <a id="miSabio" href="#elenco"><span id="miNombre"></span></a>
   <button type="button" id="gramola" data-son></button>
   <nav id="letrero" aria-label="Modos de juego">
-    <a href="#baraja" data-p="cartel:der"><b>La baraja</b><span>288 cartas boca abajo</span></a>
+    <a href="#baraja" data-p="cartel:der"><b>La baraja</b><span>526 cartas boca abajo</span></a>
     <a href="#examen" data-p="cartel:der"><b>El examen</b><span>Tipo test, a tu medida</span></a>
     <a href="#ruleta" data-p="cartel:der"><b>La ruleta</b><span>Con y contra amigos</span></a>
     <a href="#salto" data-p="cartel:der"><b>El gran salto</b><span>El reto de cada día</span></a>
@@ -168,7 +168,7 @@
     <div class="cuerpoPag">
       <button type="button" class="losa grandota" data-p="losa:elegida" id="ruSigue">Seguir la partida que dejasteis</button>
       <div class="ajustes">
-        <div class="resto"><h2 id="hModo">¿Cómo jugáis?</h2><div id="ruModo" role="group" aria-labelledby="hModo"></div><p id="ruRegla"></p><h2 id="hMeta">Medallones para ganar</h2><div id="ruMeta" role="group" aria-labelledby="hMeta"></div><h2 id="hRuNiv">Dificultad</h2><div id="ruNiv" role="group" aria-labelledby="hRuNiv"></div></div>
+        <div class="resto"><h2 id="hModo">¿Cómo jugáis?</h2><div id="ruModo" role="group" aria-labelledby="hModo"></div><p id="ruRegla"></p><h2 id="hRueda">¿Qué entra en la rueda?</h2><div id="ruRueda" role="group" aria-labelledby="hRueda"></div><div id="ruSiete"></div><button type="button" class="plano" id="ruSortea">Sortear otras siete</button><h2 id="hMeta">Medallones para ganar</h2><div id="ruMeta" role="group" aria-labelledby="hMeta"></div><h2 id="hRuNiv">Dificultad</h2><div id="ruNiv" role="group" aria-labelledby="hRuNiv"></div></div>
         <div class="resto"><h2>¿Quién juega?</h2><p class="nota" id="ruAyuda">Toca un personaje para cambiarlo y pon el nombre si quieres. Os vais pasando el móvil.</p><div id="ruJugadores"></div><button type="button" class="plano" id="ruMas">Añadir a alguien</button><button type="button" class="losa grandota" data-p="losa:elegida" id="ruEmpieza">A la plaza</button></div>
       </div>
     </div>
@@ -229,6 +229,13 @@
 <script src="sims/elec.js"></script>
 <script src="sims/elec2.js"></script>
 <script src="sims/ecu.js"></script>
+<script src="sims/num.js"></script>
+<script src="sims/cal.js"></script>
+<script src="sims/var.js"></script>
+<script src="sims/alg.js"></script>
+<script src="sims/geo.js"></script>
+<script src="sims/fis1.js"></script>
+<script src="sims/fis2.js"></script>
 <script src="cartas/mec.js"></script>
 <script src="cartas/edo.js"></script>
 <script src="cartas/em.js"></script>
@@ -236,7 +243,15 @@
 <script src="cartas/termo.js"></script>
 <script src="cartas/elec.js"></script>
 <script src="cartas/ecu.js"></script>
+<script src="cartas/num.js"></script>
+<script src="cartas/cal.js"></script>
+<script src="cartas/var.js"></script>
+<script src="cartas/alg.js"></script>
+<script src="cartas/geo.js"></script>
+<script src="cartas/fis1.js"></script>
+<script src="cartas/fis2.js"></script>
 <script src="datos/preguntas.js"></script>
+<script src="datos/preguntas-1.js"></script>
 <script src="arte.js"></script>
 <script src="nucleo.js"></script>
 <script src="poderes.js"></script>
