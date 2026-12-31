@@ -16,6 +16,6 @@ async function ruta() {
   if (v) z.querySelector('h1')?.focus({ preventScroll: true }); if (b && i !== null) Baraja.carta(i);
 }
 function empieza(d) {
-  recupera(d && d.G); Cielo.alDia(); Eventos.alDia(); miSabio(); Arte.vive(); $('cuadro').onclick = Portada.toca; $('miSabio').onmouseenter = () => Portada.sobre(true); $('miSabio').onmouseleave = () => Portada.sobre(false); document.body.style.backgroundImage = Pincel.pano('#0b1033', 1.2); addEventListener('hashchange', ruta); ruta();
+  recupera(d && d.G); Cielo.alDia(); Eventos.alDia(); Duelo.alEmpezar(); miSabio(); Arte.vive(); $('cuadro').onclick = Portada.toca; $('miSabio').onmouseenter = () => Portada.sobre(true); $('miSabio').onmouseleave = () => Portada.sobre(false); document.body.style.backgroundImage = Pincel.pano('#0b1033', 1.2); addEventListener('hashchange', ruta); ruta();
 }
 empieza();
